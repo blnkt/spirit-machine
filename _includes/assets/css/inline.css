@@ -3,55 +3,41 @@
 	  Locked light palette:
 	  cream #f6e1c6 · royal #2b4dab · ocean #355f8a · violet #8963ab · gold CTA #fdc03e
 	*/
-	--primary: #2a4f75; /* locked: darkened ocean — links/headings on cream */
-	--primary-hover: #1e4a6e; /* deeper ocean for primary button hover */
-	--primary-dark: #2b4dab; /* royal — deep UI / wash base */
+	--primary: #2a4f75; /* darkened ocean: links and headings on cream */
+	--primary-hover: #1e4a6e; /* deeper ocean: primary button hover */
+	--primary-dark: #2b4dab; /* royal: UI base and wash base */
 	--on-primary: #f6e1c6; /* cream on primary controls */
 	--secondary: #fff8ee;
 	--background: #f6e1c6;
 	--surface: #fff8ee;
-	/* CTA: warm gold fill + royal blue text; brighter gold on hover */
-	--accent: #fdc03e;
-	--accent-hover: #ffcc33;
-	--accent-text: var(--primary-dark);
-	--on-accent: var(--primary-dark);
-	--accent-border: #fdc03e;
+	--accent: #fdc03e; /* gold: focus ring */
 	--text: #2a1520;
 	--text-muted: #5a4a55;
 	--border: #e8c9a0;
 	--footer-bg: var(--primary-dark);
-	--footer-text: var(--wash-cream);
-	--footer-text-muted: #e8eef8;
+	--footer-text: var(--wash-cream); /* header and footer text, both themes */
 	--violet: #8963ab;
-	--ocean: #355f8a;
-	/* Brand refs (style guide / future use) */
-	--gold: #fdc03e;
 	--mauve: #9155a2;
-	--lilac: #9e72bb;
-	--pink: #eb588e;
-	/* Header wash stops (AA-darkened from 1-2.png refs) */
+	/* Header wash stops, AA-darkened */
 	--wash-lilac: #8e67a9;
 	--wash-pink: #c64a78;
 	--wash-rose: #c34e71;
-	/* Hero/main/footer wash anchors — locked light values in both themes */
-	--wash-violet: #8963ab;
+	/* Wash anchors, locked light values in both themes */
 	--wash-royal: #2b4dab;
 	--wash-ocean: #355f8a;
 	--wash-blush: #ffd1ed; /* light pink end of the homepage wash */
-	--wash-cream: #fff8ee; /* button label color on ocean fills */
+	--wash-cream: #fff8ee; /* button labels; dark-mode body and hero text */
 	--hero-text: #7a0082; /* hero title, dates, venue, links */
-	--heading: #7a0082; /* headings (h1–h3, .hero-title); a step darker than hero text */
-	/* --font-display: "Fraunces", Georgia, "Times New Roman", serif; */
+	--heading: #7a0082; /* headings (h1–h3, .hero-title) */
 	--font-display: "GFS Didot", Georgia, "Times New Roman", serif;
-	--tracking-display: 0.01em; /* slight open-up for Fraunces headings */
+	--tracking-display: 0.01em; /* slight open-up for display headings */
 	--font-body: "GFS Didot", Georgia, "Times New Roman", serif;
-	--tracking-body: 0.01em; /* slight open-up for Didot body text */
+	--tracking-body: 0.01em; /* slight open-up for body text */
 	--gutter: clamp(1rem, 3vw, 2.5rem);
 	/* Prose ~65ch for readability; shell 1280px is a common marketing/media max */
 	--layout-prose: 42rem;
 	--layout-panel: 50rem; /* content-panel card width; wider than prose measure */
 	--layout-max: 80rem;
-	--layout-wide: 80rem;
 	--space-1: 0.5rem;
 	--space-2: 1rem;
 	--space-3: 1.5rem;
@@ -68,12 +54,6 @@
 		var(--mauve) 78%,
 		var(--violet) 100%
 	);
-	--gradient-hero: linear-gradient(
-		180deg,
-		var(--wash-violet) 0%,
-		var(--wash-royal) 22%,
-		var(--wash-ocean) 100%
-	);
 	--gradient-main: linear-gradient(
 		180deg,
 		var(--wash-ocean) 0%,
@@ -86,53 +66,32 @@
 		var(--wash-blush) 0%,
 		var(--wash-rose) 100%
 	);
-	--gradient-footer: linear-gradient(
-		180deg,
-		var(--wash-royal) 0%,
-		var(--wash-ocean) 100%
-	);
 	color-scheme: light;
 }
 
 [data-theme="dark"] {
-	--primary: #8eb0e8; /* locked: light cool blue on dark ground */
-	--primary-hover: #a8c4f0;
+	--primary: #8eb0e8; /* light cool blue on dark ground */
 	--primary-dark: #152038;
 	--on-primary: #152038;
 	--secondary: #1e2a44;
 	--background: #0f1624;
 	--surface: #1a2438;
-	--accent: #fdc03e;
-	--accent-hover: #ffcc33;
-	--accent-text: #fdc03e;
-	--on-accent: #152038;
-	--accent-border: #fdc03e;
-	--text: #f6e1c6;
+	--text: var(--wash-cream);
 	--text-muted: #b8c4d8;
 	--border: #2e3d58;
 	--footer-bg: #0a101c;
-	--footer-text: var(--wash-cream);
-	--footer-text-muted: #e8eef8;
 	--violet: #a888c8;
-	--ocean: #6a8fb8;
-	--gold: #fdc03e;
 	--mauve: #c49ad4;
-	--lilac: #b894d4;
-	--pink: #f07aa8;
-	/* Keep header wash stops vivid in dark mode */
-	--wash-lilac: #8e67a9;
-	--wash-pink: #c64a78;
-	--wash-rose: #c34e71;
 	--shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
-	--heading: var(--wash-cream); /* dark mode headings: cream (hero title already uses --hero-text) */
-	--hero-text: #f6e1c6; /* cream hero text on the dark homepage gradient */
-	/* Dark wash for non-homepage pages: navy into royal, instead of the light ocean-to-royal */
+	--heading: #f6e1c6; /* headings: warm cream */
+	--hero-text: var(--wash-cream); /* hero text on the dark homepage gradient */
+	/* Dark wash for non-homepage pages: navy into royal */
 	--gradient-main: linear-gradient(
 		180deg,
 		var(--background) 0%,
 		var(--wash-royal) 100%
 	);
-	/* Dark homepage wash: navy into ocean, instead of the light blush */
+	/* Dark homepage wash: navy into ocean */
 	--gradient-home: linear-gradient(
 		180deg,
 		var(--background) 0%,
@@ -171,7 +130,7 @@ body {
 	background-blend-mode: soft-light, normal;
 }
 
-/* Homepage swaps in its own whole-page gradient (html[data-current="home"]) */
+/* Homepage swaps in its own whole-page gradient */
 [data-current="home"] .site {
 	background-image: var(--wash-noise), var(--gradient-home);
 }
@@ -195,7 +154,7 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 summary:focus-visible {
-	outline: 3px solid var(--accent-border, var(--primary-dark));
+	outline: 3px solid var(--accent);
 	outline-offset: 2px;
 }
 
@@ -249,7 +208,6 @@ summary:focus-visible {
 /* Typography */
 h1, h2, h3, .hero-title {
 	font-family: var(--font-display);
-	/* font-weight: 700; */
 	line-height: 1.15;
 	letter-spacing: var(--tracking-display);
 	color: var(--heading);
@@ -270,18 +228,7 @@ h1, h2, h3, .hero-title {
 	padding: var(--space-4) var(--gutter) var(--space-5);
 }
 
-/* Keep long-form text pages at a readable measure */
-.content-wrap.prose {
-	max-width: var(--layout-prose);
-	width: min(100%, var(--layout-prose));
-}
-
-.content-wrap-wide {
-	max-width: var(--layout-wide);
-	width: min(100%, var(--layout-wide));
-}
-
-/* Surface card floating over main’s hero wash — prose measure */
+/* Floating content card over the page wash */
 .content-panel {
 	max-width: var(--layout-panel);
 	width: min(100%, var(--layout-panel));
@@ -296,7 +243,7 @@ h1, h2, h3, .hero-title {
 
 /* Header — full-bleed bar, content aligns to main shell */
 .site-header {
-	/* Soft pink → magenta → lilac → violet wash (inspired by static/img/1-2.png) */
+	/* Soft pink → magenta → lilac → violet wash */
 	border-bottom: none;
 	background-color: var(--violet);
 	background-image: var(--wash-noise), var(--gradient-header);
@@ -327,10 +274,9 @@ h1, h2, h3, .hero-title {
 	justify-self: start;
 	gap: 0.75rem;
 	text-decoration: none;
-	color: var(--wash-cream);
+	color: var(--footer-text);
 	font-family: var(--font-display);
 	font-size: 1.35rem;
-	/* font-weight: 700; */
 }
 
 .site-logo:hover {
@@ -361,7 +307,7 @@ h1, h2, h3, .hero-title {
 	text-decoration: none;
 	font-weight: 700;
 	font-size: 1.25rem; /* ≥1.2rem + bold → WCAG large text (3:1) */
-	color: var(--wash-cream);
+	color: var(--footer-text);
 }
 
 .site-header .nav-list a:hover {
@@ -370,7 +316,7 @@ h1, h2, h3, .hero-title {
 
 .site-header .nav-list a[aria-current="page"] {
 	background: rgba(43, 77, 171, 0.5);
-	color: var(--wash-cream);
+	color: var(--footer-text);
 }
 
 .site-header .nav-list a:focus-visible {
@@ -399,11 +345,11 @@ h1, h2, h3, .hero-title {
 }
 
 .nav-list a:focus-visible {
-	outline: 3px solid var(--accent-border, var(--primary-dark));
+	outline: 3px solid var(--accent);
 	outline-offset: 2px;
 }
 
-/* Buttons */
+/* Buttons: ocean fill, cream label, deeper ocean on hover */
 a.button,
 .button {
 	display: inline-block;
@@ -421,51 +367,25 @@ a.button:hover,
 	background-color: var(--primary-hover);
 }
 
-a.button-accent,
-.button-accent {
-	background-color: var(--wash-ocean);
-	color: var(--wash-cream) !important;
-	border: 2px solid transparent;
-}
-
-a.button-accent:hover,
-.button-accent:hover {
-	background-color: var(--primary-hover);
-	filter: none;
-}
-
-/* Dark mode hero Tickets: ocean text on cream, blush on hover */
-[data-theme="dark"] .hero-bleed .button-accent {
+/* Dark mode: ocean text on cream, blush on hover (same as the homepage hero Tickets button) */
+[data-theme="dark"] a.button,
+[data-theme="dark"] .button {
 	background-color: var(--wash-cream);
 	color: var(--wash-ocean) !important;
 }
 
-[data-theme="dark"] .hero-bleed .button-accent:hover {
+[data-theme="dark"] a.button:hover,
+[data-theme="dark"] .button:hover {
 	background-color: var(--wash-blush);
 }
 
-/* Full-bleed hero */
-/* .hero-bleed,
-.site-footer { */
-/* Hero no longer paints its own wash; it sits on the shared .site gradient
-.hero-bleed {
-	background-color: var(--primary-dark);
-	background-size: 180px 180px, cover;
-	background-blend-mode: soft-light, normal;
-}
-*/
-
+/* Full-bleed hero: sits on the shared .site gradient */
 .hero-bleed {
 	width: 100vw;
 	margin-left: calc(50% - 50vw);
 	margin-right: calc(50% - 50vw);
 	padding: var(--space-5) var(--gutter);
-	/* background-image: var(--wash-noise), var(--gradient-hero); */
 	color: var(--secondary);
-}
-
-.site-footer {
-	/* background-image: var(--wash-noise), var(--gradient-footer); */
 }
 
 .hero-bleed .hero {
@@ -591,8 +511,10 @@ a.button-accent:hover,
 	margin: 0;
 }
 
+/* Homepage: extra air between the hero and the intro card */
 .home-intro {
 	margin-top: 0;
+	padding-top: var(--space-5);
 }
 
 /* Videos */
@@ -708,6 +630,10 @@ a.button-accent:hover,
 	margin: 0 0 var(--space-1);
 }
 
+[data-theme="dark"] .event-venue {
+	color: var(--wash-cream);
+}
+
 .events-upcoming,
 .events-past {
 	margin-top: var(--space-4);
@@ -753,6 +679,7 @@ a.button-accent:hover,
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
+	min-height: 2.75rem;
 	text-decoration: none;
 	font-weight: 600;
 }
@@ -796,7 +723,7 @@ a.button-accent:hover,
 
 .footer-copy {
 	margin: 0;
-	color: var(--footer-text-muted);
+	color: var(--footer-text);
 }
 
 .theme-toggle {
@@ -815,7 +742,7 @@ a.button-accent:hover,
 	padding: 0.4rem 0.85rem;
 	border-radius: calc(var(--radius) - 0.05rem);
 	background: transparent;
-	color: var(--wash-cream);
+	color: var(--footer-text);
 	font: inherit;
 	font-weight: 700;
 	font-size: 0.85rem;
@@ -827,21 +754,9 @@ a.button-accent:hover,
 	color: var(--footer-bg);
 }
 
-.social-links a {
-	min-height: 2.75rem;
-	display: inline-flex;
-	align-items: center;
-}
-
 @media screen and (min-width: 640px) {
 	.video-grid {
 		grid-template-columns: repeat(2, 1fr);
-	}
-}
-
-@media screen and (min-width: 1024px) {
-	.video-grid {
-		grid-template-columns: repeat(3, 1fr);
 	}
 }
 
@@ -912,7 +827,6 @@ a.button-accent:hover,
 	margin: 0;
 	font-family: var(--font-display);
 	font-size: 1.05rem;
-	/* font-weight: 700; */
 	color: var(--primary);
 }
 
@@ -1017,11 +931,12 @@ a.button-accent:hover,
 	background: var(--background);
 }
 
+/* Mirrors .site: the real footer sits on the shared page wash */
 .sg-footer-demo {
 	padding: var(--space-3);
 	border-radius: var(--radius);
-	background-color: var(--primary-dark);
-	background-image: var(--wash-noise), var(--gradient-footer);
+	background-color: var(--wash-royal);
+	background-image: var(--wash-noise), var(--gradient-main);
 	background-size: 180px 180px, cover;
 	background-blend-mode: soft-light, normal;
 	color: var(--footer-text);

@@ -135,6 +135,23 @@ body {
 	background-image: var(--wash-noise), var(--gradient-home);
 }
 
+/* Gradient mockup page: cream-to-cream wash */
+[data-current="gradient-mockup"] .site {
+	background-image: var(--wash-noise), linear-gradient(180deg, #fff1dc 0%, #fff8ee 100%);
+}
+
+/* Homepage mockup: same cream-to-cream wash as the gradient mockup */
+[data-current="homepage-mockup"] .site {
+	background-image: var(--wash-noise), linear-gradient(180deg, #fff1dc 0%, #fff8ee 100%);
+}
+
+/* Mockups: keep the content-panel width, drop its surface and shadow */
+[data-current="gradient-mockup"] .content-panel,
+[data-current="homepage-mockup"] .content-panel {
+	background: transparent;
+	box-shadow: none;
+}
+
 .main-content {
 	flex: 1;
 }
@@ -635,15 +652,15 @@ a.button:hover,
 	text-decoration-thickness: 2px;
 }
 
-/* Prose links: underlined, thicken on hover (same as event titles) */
-.prose a[href] {
+/* Prose links: underlined, thicken on hover (same as event titles). Buttons are excluded. */
+.prose a[href]:not(.button) {
 	text-decoration: underline;
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.15em;
 	transition: text-decoration-thickness 0.15s ease;
 }
 
-.prose a[href]:hover {
+.prose a[href]:not(.button):hover {
 	text-decoration-thickness: 2px;
 }
 

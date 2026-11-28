@@ -37,6 +37,10 @@
 	--wash-violet: #8963ab;
 	--wash-royal: #2b4dab;
 	--wash-ocean: #355f8a;
+	--wash-blush: #ffd1ed; /* light pink end of the homepage wash */
+	--wash-cream: #fff8ee; /* button label color on ocean fills */
+	--hero-text: #7a0082; /* hero title, dates, venue, links */
+	--heading: #7a0082; /* headings (h1–h3, .hero-title); a step darker than hero text */
 	/* --font-display: "Fraunces", Georgia, "Times New Roman", serif; */
 	--font-display: "GFS Didot", Georgia, "Times New Roman", serif;
 	--tracking-display: 0.01em; /* slight open-up for Fraunces headings */
@@ -45,6 +49,7 @@
 	--gutter: clamp(1rem, 3vw, 2.5rem);
 	/* Prose ~65ch for readability; shell 1280px is a common marketing/media max */
 	--layout-prose: 42rem;
+	--layout-panel: 50rem; /* content-panel card width; wider than prose measure */
 	--layout-max: 80rem;
 	--layout-wide: 80rem;
 	--space-1: 0.5rem;
@@ -74,6 +79,12 @@
 		var(--wash-ocean) 0%,
 		var(--wash-ocean) 66%,
 		var(--wash-royal) 100%
+	);
+	/* Homepage-only whole-page wash */
+	--gradient-home: linear-gradient(
+		180deg,
+		var(--wash-blush) 0%,
+		var(--wash-rose) 100%
 	);
 	--gradient-footer: linear-gradient(
 		180deg,
@@ -113,6 +124,7 @@
 	--wash-pink: #c64a78;
 	--wash-rose: #c34e71;
 	--shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+	--heading: #f0a6e0; /* lighter pink-lilac so headings read on the dark ground */
 	color-scheme: dark;
 }
 
@@ -139,14 +151,20 @@ body {
 	display: flex;
 	flex-direction: column;
 	min-height: 100vh;
+	/* One shared wash behind main, hero, and footer (header paints its own on top) */
+	background-color: var(--wash-royal);
+	background-image: var(--wash-noise), var(--gradient-main);
+	background-size: 180px 180px, cover;
+	background-blend-mode: soft-light, normal;
+}
+
+/* Homepage swaps in its own whole-page gradient (html[data-current="home"]) */
+[data-current="home"] .site {
+	background-image: var(--wash-noise), var(--gradient-home);
 }
 
 .main-content {
 	flex: 1;
-	background-color: var(--primary-dark);
-	background-image: var(--wash-noise), var(--gradient-main);
-	background-size: 180px 180px, cover;
-	background-blend-mode: soft-light, normal;
 }
 
 img {
@@ -221,7 +239,7 @@ h1, h2, h3, .hero-title {
 	/* font-weight: 700; */
 	line-height: 1.15;
 	letter-spacing: var(--tracking-display);
-	color: var(--primary);
+	color: var(--heading);
 }
 
 .prose h2 {
@@ -252,8 +270,8 @@ h1, h2, h3, .hero-title {
 
 /* Surface card floating over main’s hero wash — prose measure */
 .content-panel {
-	max-width: var(--layout-prose);
-	width: min(100%, var(--layout-prose));
+	max-width: var(--layout-panel);
+	width: min(100%, var(--layout-panel));
 	margin-inline: auto;
 	background: var(--surface);
 	color: var(--text);
@@ -377,8 +395,8 @@ a.button,
 .button {
 	display: inline-block;
 	padding: 0.65em 1.35em;
-	background-color: var(--primary);
-	color: var(--on-primary) !important;
+	background-color: var(--wash-ocean);
+	color: var(--wash-cream) !important;
 	border-radius: var(--radius);
 	font-weight: 700;
 	text-decoration: none;
@@ -392,36 +410,39 @@ a.button:hover,
 
 a.button-accent,
 .button-accent {
-	background-color: var(--accent);
-	color: var(--on-accent) !important;
+	background-color: var(--wash-ocean);
+	color: var(--wash-cream) !important;
 	border: 2px solid transparent;
 }
 
 a.button-accent:hover,
 .button-accent:hover {
-	background-color: var(--accent-hover);
+	background-color: var(--primary-hover);
 	filter: none;
 }
 
 /* Full-bleed hero */
-.hero-bleed,
-.site-footer {
+/* .hero-bleed,
+.site-footer { */
+/* Hero no longer paints its own wash; it sits on the shared .site gradient
+.hero-bleed {
 	background-color: var(--primary-dark);
 	background-size: 180px 180px, cover;
 	background-blend-mode: soft-light, normal;
 }
+*/
 
 .hero-bleed {
 	width: 100vw;
 	margin-left: calc(50% - 50vw);
 	margin-right: calc(50% - 50vw);
 	padding: var(--space-5) var(--gutter);
-	background-image: var(--wash-noise), var(--gradient-hero);
+	/* background-image: var(--wash-noise), var(--gradient-hero); */
 	color: var(--secondary);
 }
 
 .site-footer {
-	background-image: var(--wash-noise), var(--gradient-footer);
+	/* background-image: var(--wash-noise), var(--gradient-footer); */
 }
 
 .hero-bleed .hero {
@@ -443,7 +464,7 @@ a.button-accent:hover,
 .hero-bleed .event-performance-list,
 .hero-bleed .hero-details-link,
 .hero-bleed .hero-details-link:visited {
-	color: #ffffff;
+	color: var(--hero-text);
 }
 
 .hero-bleed .hero-title a {
@@ -625,7 +646,7 @@ a.button-accent:hover,
 
 .event-card-date {
 	font-weight: 700;
-	color: var(--primary);
+	color: var(--heading);
 	font-size: 0.95rem;
 	line-height: 1.35;
 	margin: 0 0 var(--space-2);
@@ -639,7 +660,7 @@ a.button-accent:hover,
 }
 
 .event-detail .event-performance-list {
-	color: var(--primary);
+	color: var(--heading);
 	font-size: 1.05rem;
 }
 
@@ -648,7 +669,10 @@ a.button-accent:hover,
 	font-size: 1.35rem;
 }
 
-.event-card-body h2 a {
+/* Beats the global a[href]:visited rule so event titles stay heading-colored */
+.event-card-body h2 a[href],
+.event-card-body h2 a[href]:visited {
+	color: var(--heading);
 	text-decoration: none;
 }
 
@@ -817,14 +841,31 @@ a.button-accent:hover,
 		font-weight: 700;
 	}
 
+	/* Portrait phones: poster stacks above the hero copy as a short, centered band
+	   sized so the title, dates, and CTAs still fit above the fold */
+	.hero-bleed {
+		padding-top: var(--space-4);
+		padding-bottom: var(--space-4);
+	}
+
 	.hero-event-with-image {
 		grid-template-columns: 1fr;
+		gap: var(--space-3);
 	}
 
 	.hero-event-media {
-		justify-self: start;
 		order: -1;
-		width: min(100%, 18rem);
+		width: 100%;
+		justify-self: stretch;
+	}
+
+	.hero-event-image {
+		display: block;
+		width: 100%;
+		height: 28svh;
+		max-width: none;
+		object-fit: cover;
+		object-position: center;
 	}
 }
 

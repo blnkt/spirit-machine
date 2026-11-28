@@ -8,4 +8,6 @@ eleventyNavigation:
   order: 3
 ---
 
-Community Choir in Portland, OR ✨✨focus on contemporary tunes and original arrangements✨✨
+![Spirit Machine performing at a holiday concert](/static/img/group.jpg)
+
+Spirit Machine is a community choir in Portland, OR that parties hard in the service of beauty. Through dedication to craft, we seek connection with self, each other, and audience. We perform music in a variety of styles, with a focus on contemporary and original arrangements of alt pop and independent r&b. We especially love collaborating with Portland-area artists and performing songs written by our own members. 

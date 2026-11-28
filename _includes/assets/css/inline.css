@@ -37,8 +37,11 @@
 	--wash-violet: #8963ab;
 	--wash-royal: #2b4dab;
 	--wash-ocean: #355f8a;
-	--font-display: "Fraunces", Georgia, "Times New Roman", serif;
-	--font-body: "Nunito Sans", "Avenir", "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+	/* --font-display: "Fraunces", Georgia, "Times New Roman", serif; */
+	--font-display: "GFS Didot", Georgia, "Times New Roman", serif;
+	--tracking-display: 0.01em; /* slight open-up for Fraunces headings */
+	--font-body: "GFS Didot", Georgia, "Times New Roman", serif;
+	--tracking-body: 0.01em; /* slight open-up for Didot body text */
 	--gutter: clamp(1rem, 3vw, 2.5rem);
 	/* Prose ~65ch for readability; shell 1280px is a common marketing/media max */
 	--layout-prose: 42rem;
@@ -126,6 +129,7 @@ body {
 body {
 	font-family: var(--font-body);
 	font-size: 1.05rem;
+	letter-spacing: var(--tracking-body);
 	line-height: 1.6;
 	color: var(--text);
 	background-color: var(--background);
@@ -214,8 +218,9 @@ summary:focus-visible {
 /* Typography */
 h1, h2, h3, .hero-title {
 	font-family: var(--font-display);
-	font-weight: 700;
+	/* font-weight: 700; */
 	line-height: 1.15;
+	letter-spacing: var(--tracking-display);
 	color: var(--primary);
 }
 
@@ -294,7 +299,7 @@ h1, h2, h3, .hero-title {
 	color: #fff;
 	font-family: var(--font-display);
 	font-size: 1.35rem;
-	font-weight: 700;
+	/* font-weight: 700; */
 }
 
 .site-logo:hover {
@@ -843,7 +848,7 @@ a.button-accent:hover,
 	margin: 0;
 	font-family: var(--font-display);
 	font-size: 1.05rem;
-	font-weight: 700;
+	/* font-weight: 700; */
 	color: var(--primary);
 }
 

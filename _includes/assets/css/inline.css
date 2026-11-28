@@ -20,7 +20,7 @@
 	--text-muted: #5a4a55;
 	--border: #e8c9a0;
 	--footer-bg: var(--primary-dark);
-	--footer-text: #ffffff;
+	--footer-text: var(--wash-cream);
 	--footer-text-muted: #e8eef8;
 	--violet: #8963ab;
 	--ocean: #355f8a;
@@ -111,7 +111,7 @@
 	--text-muted: #b8c4d8;
 	--border: #2e3d58;
 	--footer-bg: #0a101c;
-	--footer-text: #ffffff;
+	--footer-text: var(--wash-cream);
 	--footer-text-muted: #e8eef8;
 	--violet: #a888c8;
 	--ocean: #6a8fb8;
@@ -124,7 +124,20 @@
 	--wash-pink: #c64a78;
 	--wash-rose: #c34e71;
 	--shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
-	--heading: #f0a6e0; /* lighter pink-lilac so headings read on the dark ground */
+	--heading: var(--wash-cream); /* dark mode headings: cream (hero title already uses --hero-text) */
+	--hero-text: #f6e1c6; /* cream hero text on the dark homepage gradient */
+	/* Dark wash for non-homepage pages: navy into royal, instead of the light ocean-to-royal */
+	--gradient-main: linear-gradient(
+		180deg,
+		var(--background) 0%,
+		var(--wash-royal) 100%
+	);
+	/* Dark homepage wash: navy into ocean, instead of the light blush */
+	--gradient-home: linear-gradient(
+		180deg,
+		var(--background) 0%,
+		var(--wash-ocean) 100%
+	);
 	color-scheme: dark;
 }
 
@@ -314,7 +327,7 @@ h1, h2, h3, .hero-title {
 	justify-self: start;
 	gap: 0.75rem;
 	text-decoration: none;
-	color: #fff;
+	color: var(--wash-cream);
 	font-family: var(--font-display);
 	font-size: 1.35rem;
 	/* font-weight: 700; */
@@ -348,7 +361,7 @@ h1, h2, h3, .hero-title {
 	text-decoration: none;
 	font-weight: 700;
 	font-size: 1.25rem; /* ≥1.2rem + bold → WCAG large text (3:1) */
-	color: #fff;
+	color: var(--wash-cream);
 }
 
 .site-header .nav-list a:hover {
@@ -357,7 +370,7 @@ h1, h2, h3, .hero-title {
 
 .site-header .nav-list a[aria-current="page"] {
 	background: rgba(43, 77, 171, 0.5);
-	color: #fff;
+	color: var(--wash-cream);
 }
 
 .site-header .nav-list a:focus-visible {
@@ -419,6 +432,16 @@ a.button-accent:hover,
 .button-accent:hover {
 	background-color: var(--primary-hover);
 	filter: none;
+}
+
+/* Dark mode hero Tickets: ocean text on cream, blush on hover */
+[data-theme="dark"] .hero-bleed .button-accent {
+	background-color: var(--wash-cream);
+	color: var(--wash-ocean) !important;
+}
+
+[data-theme="dark"] .hero-bleed .button-accent:hover {
+	background-color: var(--wash-blush);
 }
 
 /* Full-bleed hero */
@@ -792,7 +815,7 @@ a.button-accent:hover,
 	padding: 0.4rem 0.85rem;
 	border-radius: calc(var(--radius) - 0.05rem);
 	background: transparent;
-	color: #ffffff;
+	color: var(--wash-cream);
 	font: inherit;
 	font-weight: 700;
 	font-size: 0.85rem;

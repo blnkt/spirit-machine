@@ -386,6 +386,8 @@ a.button:hover,
 	margin-right: calc(50% - 50vw);
 	padding: var(--space-5) var(--gutter);
 	color: var(--secondary);
+	box-shadow: var(--shadow);
+	/* box-shadow: var(--shadow) 0px 8px 20px 0px; */
 }
 
 .hero-bleed .hero {
@@ -578,7 +580,11 @@ a.button:hover,
 	padding: var(--space-3);
 	background: var(--surface);
 	border-radius: var(--radius);
-	border: 1px solid var(--border);
+	border: 2px solid var(--wash-ocean);
+}
+
+[data-theme="dark"] .event-card {
+	border-color: #f6e1c6;
 }
 
 .prose img {
@@ -614,15 +620,31 @@ a.button:hover,
 	font-size: 1.35rem;
 }
 
-/* Beats the global a[href]:visited rule so event titles stay heading-colored */
+/* Event titles keep heading color, underlined to read as links. Beats the global a[href]:visited rule. */
 .event-card-body h2 a[href],
 .event-card-body h2 a[href]:visited {
 	color: var(--heading);
-	text-decoration: none;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.15em;
+	transition: text-decoration-thickness 0.15s ease;
 }
 
-.event-card-body h2 a:hover {
+/* Hover: thicken the underline, keep heading color */
+.event-card-body h2 a[href]:hover {
+	text-decoration-thickness: 2px;
+}
+
+/* Prose links: underlined, thicken on hover (same as event titles) */
+.prose a[href] {
 	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.15em;
+	transition: text-decoration-thickness 0.15s ease;
+}
+
+.prose a[href]:hover {
+	text-decoration-thickness: 2px;
 }
 
 .event-venue {

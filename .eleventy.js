@@ -1,8 +1,27 @@
 const { DateTime } = require("luxon");
+const yaml = require("js-yaml");
 const CleanCSS = require("clean-css");
 const { minify: minifyJs } = require("terser");
 const htmlmin = require("html-minifier-next");
 const eleventyNavigationPlugin = require("@11ty/eleventy-navigation");
+
+// Event dates and times are wall-clock times in Portland. Parse them in this zone
+// so the output is identical no matter where the site is built or viewed.
+const EVENT_ZONE = "America/Los_Angeles";
+
+function toEventTime(value) {
+  if (!value) return null;
+  const dt = value instanceof Date
+    ? DateTime.fromJSDate(value, { zone: EVENT_ZONE })
+    : DateTime.fromISO(String(value).trim(), { zone: EVENT_ZONE });
+  return dt.isValid ? dt : null;
+}
+
+const eventStart = item => toEventTime(item.data.startDate);
+const eventStartMillis = item => {
+  const start = eventStart(item);
+  return start ? start.toMillis() : 0;
+};
 
 module.exports = function(eleventyConfig) {
 
@@ -19,10 +38,20 @@ module.exports = function(eleventyConfig) {
   // https://www.11ty.dev/docs/data-deep-merge/
   eleventyConfig.setDataDeepMerge(true);
 
+  // Keep YAML timestamps (event dates and times) as plain strings instead of
+  // converting them to Date objects, which would shift with the machine's time zone.
+  eleventyConfig.setFrontMatterParsingOptions({
+    engines: {
+      yaml: {
+        parse: str => yaml.load(str, { schema: yaml.CORE_SCHEMA })
+      }
+    }
+  });
+
   eleventyConfig.addCollection("event", collection => {
     return collection
       .getFilteredByGlob("events/*.md")
-      .sort((a, b) => a.data.startDate - b.data.startDate);
+      .sort((a, b) => eventStartMillis(a) - eventStartMillis(b));
   });
 
   eleventyConfig.addCollection("featuredEvent", collection => {
@@ -35,33 +64,41 @@ module.exports = function(eleventyConfig) {
     const now = DateTime.now();
     return collection
       .getFilteredByGlob("events/*.md")
-      .filter(item => DateTime.fromJSDate(item.data.startDate) > now)
-      .sort((a, b) => a.data.startDate - b.data.startDate);
+      .filter(item => {
+        const start = eventStart(item);
+        return start && start > now;
+      })
+      .sort((a, b) => eventStartMillis(a) - eventStartMillis(b));
   });
 
   eleventyConfig.addCollection("pastEvents", collection => {
     const now = DateTime.now();
     return collection
       .getFilteredByGlob("events/*.md")
-      .filter(item => DateTime.fromJSDate(item.data.startDate) <= now)
-      .sort((a, b) => b.data.startDate - a.data.startDate);
+      .filter(item => {
+        const start = eventStart(item);
+        return start && start <= now;
+      })
+      .sort((a, b) => eventStartMillis(b) - eventStartMillis(a));
   });
 
   // Date formatting (human readable)
-  eleventyConfig.addFilter("readableDate", dateObj => {
-    return DateTime.fromJSDate(dateObj).toFormat("dd LLL yyyy");
+  eleventyConfig.addFilter("readableDate", value => {
+    const dt = toEventTime(value);
+    return dt ? dt.toFormat("dd LLL yyyy") : "";
   });
 
   // Date formatting (machine readable)
-  eleventyConfig.addFilter("machineDate", dateObj => {
-    return DateTime.fromJSDate(dateObj).toFormat("yyyy-MM-dd");
+  eleventyConfig.addFilter("machineDate", value => {
+    const dt = toEventTime(value);
+    return dt ? dt.toFormat("yyyy-MM-dd") : "";
   });
 
   eleventyConfig.addFilter("eventDateRange", (startDate, endDate) => {
-    if (!startDate) return "";
-    const start = DateTime.fromJSDate(startDate);
-    if (!endDate) return start.toFormat("MMMM d, yyyy");
-    const end = DateTime.fromJSDate(endDate);
+    const start = toEventTime(startDate);
+    if (!start) return "";
+    const end = toEventTime(endDate);
+    if (!end) return start.toFormat("MMMM d, yyyy");
     if (start.hasSame(end, "day")) return start.toFormat("MMMM d, yyyy");
     if (start.hasSame(end, "month") && start.hasSame(end, "year")) {
       const days = [];
@@ -79,14 +116,14 @@ module.exports = function(eleventyConfig) {
     return `${start.toFormat("MMMM d")} – ${end.toFormat("MMMM d, yyyy")}`;
   });
 
-  eleventyConfig.addFilter("formatPerformanceDate", dateObj => {
-    if (!dateObj) return "";
-    return DateTime.fromJSDate(dateObj).toFormat("EEEE, MMMM d, yyyy · h:mm a");
+  eleventyConfig.addFilter("formatPerformanceDate", value => {
+    const dt = toEventTime(value);
+    return dt ? dt.toFormat("EEEE, MMMM d, yyyy · h:mm a") : "";
   });
 
-  eleventyConfig.addFilter("isFuture", dateObj => {
-    if (!dateObj) return false;
-    return DateTime.fromJSDate(dateObj) > DateTime.now();
+  eleventyConfig.addFilter("isFuture", value => {
+    const dt = toEventTime(value);
+    return dt ? dt > DateTime.now() : false;
   });
 
   // Minify CSS

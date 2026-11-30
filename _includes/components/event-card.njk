@@ -2,7 +2,7 @@
   <div class="event-card-body">
     <h2><a href="{{ item.url | url }}">{{ item.data.title }}</a></h2>
     {% if item.data.venue %}
-      <p class="event-venue">{{ item.data.venue }}{% if item.data.location %}, {{ item.data.location }}{% endif %}</p>
+      <p class="event-venue">{{ item.data.venue }}{% if item.data.location %}<span class="event-location">{{ item.data.location }}</span>{% endif %}</p>
     {% endif %}
     <div class="event-card-date">
       {% if item.data.performances and item.data.performances.length %}
@@ -13,7 +13,9 @@
       {% endif %}
     </div>
     {% if item.data.summary %}
-      <p>{{ item.data.summary }}</p>
+      <div class="event-summary prose">
+        {{ item.data.summary | markdown | safe }}
+      </div>
     {% endif %}
     {% if item.data.ticketUrl %}
       <p>

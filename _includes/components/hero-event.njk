@@ -19,7 +19,7 @@
       <p class="hero-dates">{{ event.data.startDate | eventDateRange(event.data.endDate) }}</p>
     {% endif %}
     {% if event.data.venue %}
-      <p class="hero-venue">{{ event.data.venue }}{% if event.data.location %}, {{ event.data.location }}{% endif %}</p>
+      <p class="hero-venue">{{ event.data.venue }}{% if event.data.location %}<span class="event-location">{{ event.data.location }}</span>{% endif %}</p>
     {% endif %}
     <p class="hero-cta">
       <a class="hero-details-link" href="{{ event.url | url }}">Event details</a>

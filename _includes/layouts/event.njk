@@ -14,7 +14,7 @@ eleventyComputed:
         <p class="event-dates">{{ startDate | eventDateRange(endDate) }}</p>
       {% endif %}
       {% if venue %}
-        <p class="event-venue">{{ venue }}{% if location %}, {{ location }}{% endif %}</p>
+        <p class="event-venue">{{ venue }}{% if location %}<span class="event-location">{{ location }}</span>{% endif %}</p>
       {% endif %}
       {% if ticketUrl %}
         <p>

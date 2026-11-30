@@ -674,9 +674,21 @@ a.button:hover,
 	text-decoration-thickness: 2px;
 }
 
+.event-summary p {
+	margin: 1em 0;
+}
+
+.event-summary p:last-child {
+	margin-bottom: 0;
+}
+
 .event-venue {
 	color: var(--text-muted);
 	margin: 0 0 var(--space-1);
+}
+
+.event-location {
+	display: block;
 }
 
 [data-theme="dark"] .event-venue {

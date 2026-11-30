@@ -68,7 +68,7 @@ collections:
       - { label: "Location", name: "location", widget: "string", required: false }
       - { label: "Ticket URL", name: "ticketUrl", widget: "string", required: false }
       - { label: "Featured on home", name: "featured", widget: "boolean", default: false }
-      - { label: "Summary", name: "summary", widget: "text", required: false }
+      - { label: "Summary", name: "summary", widget: "markdown", required: false, hint: "Shown on the calendar card. Bold and italics are supported." }
       - label: "Images"
         name: "images"
         widget: "list"

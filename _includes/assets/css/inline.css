@@ -135,15 +135,16 @@ body {
 	min-height: 100vh;
 	/* One shared wash behind main, hero, and footer (header paints its own on top) */
 	background-color: var(--wash-royal);
-	background-image: var(--wash-noise), var(--gradient-main);
+	/* background-image: var(--wash-noise), var(--gradient-main); */
+	background-image: var(--wash-noise), var(--gradient-home);
 	background-size: 180px 180px, cover;
 	background-blend-mode: soft-light, normal;
 }
 
 /* Homepage swaps in its own whole-page gradient */
-[data-current="home"] .site {
+/* [data-current="home"] .site {
 	background-image: var(--wash-noise), var(--gradient-home);
-}
+} */
 
 /* Gradient mockup page: cream-to-cream wash */
 [data-current="gradient-mockup"] .site {

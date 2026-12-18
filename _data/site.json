@@ -1,6 +1,10 @@
 {
   "choirName": "Spirit Machine",
   "tagline": "A community choir dedicated to working hard, making great music, and having a great time",
+  "announcement": {
+    "enabled": true,
+    "message": "**Friday, December 18th tickets are SOLD OUT**. Standby tickets may be available at the door but these will likely be standing room only or seats with an obstructed view. [**Saturday, December 19th** tickets are still available](https://events.humanitix.com/spirit-machine-with-lily-breshears)."
+  },
   "social": [
     {
       "label": "YouTube",

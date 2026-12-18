@@ -241,6 +241,15 @@ h1, h2, h3, .hero-title {
 	color: var(--heading);
 }
 
+/* GFS Didot ships regular only — fake bold for markdown **strong** */
+strong, b {
+	font-weight: 400;
+	letter-spacing: 0.01em;
+	text-shadow:
+		0.45px 0 0 currentColor,
+		-0.45px 0 0 currentColor;
+}
+
 .prose h2 {
 	margin-top: var(--space-4);
 }
@@ -277,6 +286,45 @@ h1, h2, h3, .hero-title {
 	background-image: var(--wash-noise), var(--gradient-header);
 	background-size: 180px 180px, cover;
 	background-blend-mode: soft-light, normal;
+}
+
+/* Temporary site-wide notice under the header */
+.site-announcement {
+	background: var(--wash-cream);
+	color: var(--heading);
+	border-bottom: 1px solid color-mix(in srgb, var(--heading) 18%, transparent);
+}
+
+.site-announcement-inner {
+	max-width: var(--layout-max);
+	width: min(100%, var(--layout-max));
+	margin: 0 auto;
+	padding: 0.7rem var(--gutter);
+	text-align: center;
+	font-size: 0.98rem;
+	line-height: 1.4;
+}
+
+.site-announcement-inner p {
+	margin: 0;
+}
+
+.site-announcement-inner a[href] {
+	color: inherit;
+	font-weight: 700;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.15em;
+}
+
+.site-announcement-inner a[href]:hover {
+	text-decoration-thickness: 2px;
+}
+
+[data-theme="dark"] .site-announcement {
+	background: var(--surface);
+	color: var(--wash-cream);
+	border-bottom-color: var(--border);
 }
 
 .site-header-inner {

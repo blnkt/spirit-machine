@@ -21,6 +21,15 @@ collections:
         fields:
           - { label: "Choir name", name: "choirName", widget: "string" }
           - { label: "Tagline", name: "tagline", widget: "string", required: false }
+          - label: "Site announcement"
+            name: "announcement"
+            widget: "object"
+            required: false
+            collapsed: true
+            hint: "Optional banner under the header on every page. Turn off when the notice is done."
+            fields:
+              - { label: "Show banner", name: "enabled", widget: "boolean", default: false }
+              - { label: "Message", name: "message", widget: "markdown", required: false, hint: "Short notice; bold and links are supported." }
           - label: "Social links"
             name: "social"
             widget: "list"

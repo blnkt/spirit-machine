@@ -1,0 +1,7 @@
+{% if site.announcement and site.announcement.enabled and site.announcement.message %}
+  <div class="site-announcement" role="status">
+    <div class="site-announcement-inner prose">
+      {{ site.announcement.message | markdown | safe }}
+    </div>
+  </div>
+{% endif %}

@@ -8,7 +8,7 @@ performances:
 ticketUrl: https://events.humanitix.com/spirit-machine-with-lily-breshears
 venue: First Congregational United Church of Christ - Portland
 location: Portland, OR
-featured: true
+featured: false
 summary: Spirit Machine is *LIVE* and in *CONCERT* with opener Lily Breshears
 images:
   - src: /static/img/winter-2026-poster-2.png
